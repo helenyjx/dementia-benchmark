@@ -73,7 +73,7 @@ def metric_table(df, metrics, population='all'):
 
 
 def s1_outcome_status():
-    return read("S1_outcome_flow.csv")
+    return read("outcome_flow_counts.csv")
 
 
 def _layout():
@@ -82,9 +82,9 @@ def _layout():
 
 
 def s1_manuscript():
-    """Supplementary Table S1 as printed in the supplement (text labels, thousands separators)."""
-    d = read("S1_outcome_flow.csv")
-    labels = _layout()['S1']
+    """Supplementary Table S12 as printed in the supplement (text labels, thousands separators)."""
+    d = read("outcome_flow_counts.csv")
+    labels = _layout()['S12']
     assert len(labels) == len(d)
     cols = {'2000-2006': '2000: 6-year (2000-2006)', '2000-2008': '2000: 8-year (2000-2008)',
             '2010-2016': '2010: 6-year (2010-2016)', '2010-2018': '2010: 8-year (2010-2018)'}
@@ -95,12 +95,12 @@ def s1_manuscript():
 
 
 def s9_manuscript():
-    """Supplementary Table S9: continuous and count predictors in the un-imputed 2000 analytic samples."""
-    d = read('S9_predictor_summary.csv')
+    """Supplementary Table S20: continuous and count predictors in the un-imputed 2000 analytic samples."""
+    d = read('predictor_summary.csv')
     d = d[d['population'] == 'all']
     g = lambda x: f'{x:.6g}'
     rows = []
-    for v in _layout()['S9_variables']:
+    for v in _layout()['S20_variables']:
         for h in (6, 8):
             r = d[(d['variable'] == v) & (d['horizon'] == h)].iloc[0]
             rows.append({'Variable': v, 'Horizon': f'{h}-year', 'Observed n': str(int(r['observed'])),
@@ -110,11 +110,11 @@ def s9_manuscript():
 
 
 def s10_manuscript():
-    """Supplementary Table S10: levels of categorical, ordinal and binary predictors (counts and percentages)."""
-    d = pd.read_csv(os.path.join(TABLES, 'S10_predictor_distribution.csv'), keep_default_na=False, dtype={'level': str})
+    """Supplementary Table S21: levels of categorical, ordinal and binary predictors (counts and percentages)."""
+    d = pd.read_csv(os.path.join(TABLES, 'predictor_distribution.csv'), keep_default_na=False, dtype={'level': str})
     d = d[d['population'] == 'all']
     rows = []
-    for var, label, level in _layout()['S10']:
+    for var, label, level in _layout()['S21']:
         row = {'Variable': var, 'Category / code': label}
         for h in (6, 8):
             r = d[(d['variable'] == var) & (d['horizon'] == h) & (d['level'] == level)].iloc[0]
@@ -124,15 +124,15 @@ def s10_manuscript():
 
 
 def s12_manuscript():
-    """Supplementary Table S12: mean imputation, complete-case (no imputation) and MICE, 6-year horizon."""
-    d = read('S12_imputation_comparison_h6.csv')
+    """Supplementary Table S23: mean imputation, complete-case (no imputation) and MICE, 6-year horizon."""
+    d = read('imputation_comparison_summary_h6.csv')
     key = {'Penalized LR': 'LR', 'Gaussian NB': 'GNB', 'Decision tree': 'DT'}
     strategy = {'Mean imputation': 'mean', 'No imputation': 'complete_case', 'MICE': 'miceforest'}
     cell = lambda q, m: (lambda x: f'{100 * x.estimate:.1f} ({100 * x.ci_low:.1f} to {100 * x.ci_high:.1f})')(
         q[q['metric'] == m].iloc[0])
     rows = []
-    for name in _layout()['S12_models']:
-        for label in _layout()['S12_strategies']:
+    for name in _layout()['S23_models']:
+        for label in _layout()['S23_strategies']:
             q = d[(d['model'] == key.get(name, name)) & (d['strategy'] == strategy[label])]
             n, cf = q['n_mean'].iloc[0], q['case_fraction'].iloc[0]
             rows.append({'Model': name, 'Strategy': label, 'Test n': f'{int(round(n)):,}',
@@ -326,7 +326,7 @@ FP32_REFERENCE = "NVIDIA GeForce RTX 5070 Ti"
 
 
 def t17_runtime_fp32():
-    """Table S19 as printed in the supplement: primary outcome, times converted to RTX 5070 Ti-equivalent times.
+    """Table S11 as printed in the supplement: primary outcome, times converted to RTX 5070 Ti-equivalent times.
 
     Converted time = measured time x (FP32 capacity of the device used / FP32 capacity of the reference device,
     the NVIDIA GeForce RTX 5070 Ti); CPU times are unchanged. This is an idealized normalization, not a
@@ -362,34 +362,34 @@ def build():
     temporal = metric_table(t, MAIN_METRICS)
     tables = {
         "performance_all": main,
-        "S1": s1_outcome_status(),
-        "S11": t11_complete_vs_incomplete(),
-        "S13": s13b,
-        "S14": t12_overlap(),
+        "S12": s1_outcome_status(),
+        "S22": t11_complete_vs_incomplete(),
+        "S24": s13b,
+        "S25": t12_overlap(),
         "Table1": t16_selection(),
-        "S15": pairwise_table("internal_pairwise.csv"),
-        "S16": pairwise_table("temporal_pairwise.csv"),
-        "S17": horizon_comparison("internal"),
-        "S18": horizon_comparison("temporal"),
-        "S19": t17_runtime(),
-        "S19_FP32_equivalent": t17_runtime_fp32(),
-        "S20": s18c,
-        "S21a": internal[internal.Horizon.eq("6-year")],
-        "S21b": internal[internal.Horizon.eq("8-year")],
-        "S22": s13a,
-        "S23a": temporal[temporal.Horizon.eq("6-year")],
-        "S23b": temporal[temporal.Horizon.eq("8-year")],
-        "S24": s18b,
-        "S25": s18a,
-        "S26": t19_sensitivity(),
-        # Manuscript layouts of Supplementary Tables S1, S9, S10 and S12 (text labels and rounding as printed).
-        "S1_manuscript": s1_manuscript(),
-        "S9_manuscript": s9_manuscript(),
-        "S10_manuscript": s10_manuscript(),
-        "S12_manuscript": s12_manuscript(),
+        "S1": pairwise_table("internal_pairwise.csv"),
+        "S5": pairwise_table("temporal_pairwise.csv"),
+        "S4": horizon_comparison("internal"),
+        "S7": horizon_comparison("temporal"),
+        "S11": t17_runtime(),
+        "S11_FP32_equivalent": t17_runtime_fp32(),
+        "S26": s18c,
+        "S2a": internal[internal.Horizon.eq("6-year")],
+        "S2b": internal[internal.Horizon.eq("8-year")],
+        "S3": s13a,
+        "S6a": temporal[temporal.Horizon.eq("6-year")],
+        "S6b": temporal[temporal.Horizon.eq("8-year")],
+        "S9": s18b,
+        "S10": s18a,
+        "S8": t19_sensitivity(),
+        # Manuscript layouts of Supplementary Tables S12, S20, S21 and S23 (text labels and rounding as printed).
+        "S12_manuscript": s1_manuscript(),
+        "S20_manuscript": s9_manuscript(),
+        "S21_manuscript": s10_manuscript(),
+        "S23_manuscript": s12_manuscript(),
     }
-    for name, file in (("S9", "S9_predictor_summary.csv"), ("S10", "S10_predictor_distribution.csv"),
-                       ("S12", "S12_imputation_comparison_h6.csv")):
+    for name, file in (("S20", "predictor_summary.csv"), ("S21", "predictor_distribution.csv"),
+                       ("S23", "imputation_comparison_summary_h6.csv")):
         if (TABLES / file).exists():
             tables[name] = read(file)
     return tables

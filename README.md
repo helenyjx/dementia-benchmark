@@ -24,11 +24,11 @@ This repository contains the analysis code for *Benchmarking Performance of Long
 | `all_y.ipynb`, `data_management (2000-2006).ipynb`, `data_management (2000-2008).ipynb` | Wave-level dementia classification and the encoded predictor schema read by `train/cohorts.py` |
 | `model/` | Model classes, tuning grids and device settings |
 | `train/` | Cohort and outcome construction, training-only imputation, tuning and checkpoint writing |
-| `inference/` | Replay of saved models, verification, metrics and intervals, importance, SHAP, cohort and supplementary tables (`supplementary_tables.py` also writes the manuscript layouts of Supplementary Tables S1, S9, S10 and S12, using `manuscript_layout.json`) |
+| `inference/` | Replay of saved models, verification, metrics and intervals, importance, SHAP, cohort and supplementary tables (`supplementary_tables.py` also writes the manuscript layouts of Supplementary Tables S12, S20, S21 and S23, using `manuscript_layout.json`) |
 | `run_benchmark.py`, `run_table_sources.py`, `artifact_store.py` | Resumable coordinator (CPU plus two GPU lanes) and the table-source stage |
 | `figures/` | Final manuscript figures (Fig. 1–5) and `figures/supplementary/` (Supplementary Fig. S1–S9), PNG and SVG, identical to the figures in the submitted documents |
-| `paper_figures/`, `make_paper_figures.py` | Scripts and the editable SVG templates for Fig. 1 and Supplementary Fig. S1 (`paper_figures/templates/`) that rebuild these figures from the saved results |
-| `delivery/` | Saved aggregate results: audited source tables (including Table 1 and Supplementary Tables S1–S26), the manuscript layouts of Supplementary Tables S1, S9, S10 and S12, runtime summary and verification evidence |
+| `paper_figures/`, `make_paper_figures.py` | Scripts that rebuild these figures from the saved results. Fig. 1-5 are drawn at print size (Fig. 1 in `fig1_layouts.py`, Fig. 2-5 in `main_figures.py`) and the editable SVG template for Supplementary Fig. S1 is in `paper_figures/templates/` |
+| `delivery/` | Saved aggregate results: audited source tables (including Table 1 and Supplementary Tables S1–S26), the manuscript layouts of Supplementary Tables S12, S20, S21 and S23, runtime summary and verification evidence |
 | `PREDICTOR_DICTIONARY.md` | Definitions, sources and coding of the 60 predictors |
 | `artifacts/`, `data/` | Output and input folders (ignored by Git; see their README files) |
 

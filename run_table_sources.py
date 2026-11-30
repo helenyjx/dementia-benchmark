@@ -33,8 +33,7 @@ def main():
         run_stage("predictor-tables", "inference.predictor_tables", (), cpu)
         run_stage("final-table-sources", "inference.supplementary_tables", (), cpu)
         tables = ARTIFACTS / "tables"
-        expected = ["Table1", "S1", *(f"S{n}" for n in range(9, 21)), "S21a", "S21b", "S22",
-                    "S23a", "S23b", "S24", "S25", "S26"]
+        expected = ["Table1", *(f"S{n}" for n in (1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 20, 21, 22, 23, 24, 25, 26)), "S2a", "S2b", "S6a", "S6b"]
         assert all((tables / "supplementary" / f"{name}.csv").is_file() for name in expected)
         save_json(status, {"state": "complete", "table_files": {
             p.relative_to(ARTIFACTS).as_posix(): sha256(p) for p in sorted(tables.rglob("*.csv"))}})

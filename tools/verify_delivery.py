@@ -27,10 +27,10 @@ def main():
     manifest=json.loads((D/'MANIFEST.json').read_text(encoding='utf-8'))
     for rec in manifest['files']:
         require(sha(D/rec['path'])==rec['sha256'],f'Delivery hash mismatch: {rec["path"]}')
-    original=list(csv.DictReader((source_tables/'supplementary/S1.csv').open(encoding='utf-8-sig')))
-    displayed=list(csv.DictReader((D/'tables/outcome_flow/Supplementary_Table_S1_English_status.csv').open(encoding='utf-8-sig')))
+    original=list(csv.DictReader((source_tables/'supplementary/S12.csv').open(encoding='utf-8-sig')))
+    displayed=list(csv.DictReader((D/'tables/outcome_flow/Supplementary_Table_S12_English_status.csv').open(encoding='utf-8-sig')))
     for a,b in zip(original,displayed,strict=True):
-        require(all(a[k]==b[k] for k in ['Category','Row type','2000-2006','2000-2008','2010-2016','2010-2018']),'S1 numeric/subset information changed')
+        require(all(a[k]==b[k] for k in ['Category','Row type','2000-2006','2000-2008','2010-2016','2010-2018']),'S12 numeric/subset information changed')
         require(b['Classification'] in ['Baseline','Positive or negative','Positive','Negative','Excluded'],'Non-English status')
     measured=[]
     for name in ['runtime.csv','sensitivity_any_runtime.csv']:
@@ -59,7 +59,7 @@ def main():
         if name.endswith('.py') and p.is_file():
             ast.parse(p.read_text(encoding='utf-8-sig'),filename=name);source_count+=1
     print(json.dumps({'status':'passed','numbered_tables':len(status['final_tables']),'delivery_files':len(manifest['files']),
-                      'S1_rows':len(displayed),'runtime_combinations':len(measured),'runtime_total_minutes':totals[-1],
+                      'S12_rows':len(displayed),'runtime_combinations':len(measured),'runtime_total_minutes':totals[-1],
                       'python_sources_parsed':source_count},indent=2))
 
 if __name__=='__main__':main()

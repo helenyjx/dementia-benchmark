@@ -85,7 +85,7 @@ def merge():
                             "n_mean": frame.n.mean(), "case_fraction": frame.cases.sum() / frame.n.sum()})
     path = ARTIFACTS / "tables"
     atomic_csv(repeats, path / "imputation_comparison_repeats_h6.csv")
-    atomic_csv(pd.DataFrame(summary), path / "S12_imputation_comparison_h6.csv")
+    atomic_csv(pd.DataFrame(summary), path / "imputation_comparison_summary_h6.csv")
 
 
 if __name__ == "__main__":

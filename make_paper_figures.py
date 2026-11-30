@@ -1,20 +1,20 @@
-"""Rebuild the manuscript figures (Fig. 1, 3-5 and Supplementary Fig. S1-S9) from the saved results.
+"""Rebuild the manuscript figures (Fig. 1-5 and Supplementary Fig. S1-S9) from the saved results.
 
     python make_paper_figures.py --result /path/to/result --output outputs/paper_figures
 
 ``--result`` is the result package (or the ``artifacts/`` tree of a full run) containing ``tables/audited_sources``,
 ``predictions/final/h{6,8}/<model>/metrics.csv`` and ``imputation_comparison/final/h6/<model>/*.csv``.
-Figures whose inputs are missing are skipped with a message. Fig. 2 (model categories) is a static drawing copied from
-``paper_figures/templates``. PNG rasterization of Fig. 1 and S1 needs a headless Chrome/Chromium (``--chrome``).
+Figures whose inputs are missing are skipped with a message. Fig. 1-5 are drawn at print size (6.5 in wide, text 7-12 pt)
+by ``paper_figures/fig1_layouts.py`` (vertical and horizontal Fig. 1) and ``paper_figures/main_figures.py``.
+PNG rasterization of Supplementary Fig. S5 needs a headless Chrome/Chromium (``--chrome``).
 """
 import argparse
 import os
-import shutil
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STAGES = ['fig1', 'fig3', 'fig4', 'fig5', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']
+STAGES = ['fig1', 'fig2', 'fig3', 'fig4', 'fig5', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']
 
 
 def main():
@@ -28,17 +28,20 @@ def main():
     os.environ['HRS_FIGURE_OUT'] = str(args.output.resolve())
     sys.path.insert(0, str(HERE / 'paper_figures'))
     import common
-    import fig_box_bar, fig_supp, fig5, flow_svgs
+    import fig_box_bar, fig_supp, flow_svgs, main_figures, fig1_layouts
     jobs = {
-        'fig1': lambda: flow_svgs.main(('fig1',), args.chrome),
-        'fig3': lambda: fig_box_bar.box_fig(['AUPRC', 'AUROC', 'Accuracy'], ['AUPRC', 'AUROC', 'Accuracy'], common.OUT_F + 'Fig3_internal_boxplots'),
-        'fig4': lambda: fig_box_bar.bar_fig(['AUPRC', 'AUROC', 'Accuracy'], ['AUPRC', 'AUROC', 'Accuracy'], common.OUT_F + 'Fig4_temporal_grouped_bars'),
-        'fig5': fig5.main,
-        's1': lambda: flow_svgs.main(('s1',), args.chrome),
-        's5': lambda: fig_box_bar.box_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S5_internal_boxplots', prefix=False),
-        's6': lambda: fig_box_bar.bar_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S6_temporal_grouped_bars', prefix=False),
+        'fig1': fig1_layouts.main,
+        'fig2': main_figures.fig2,
+        'fig3': main_figures.fig3,
+        'fig4': main_figures.fig4,
+        'fig5': main_figures.fig5,
+        's5': lambda: flow_svgs.main(('s5',), args.chrome),
+        's1': lambda: fig_box_bar.box_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S1_internal_boxplots', prefix=False,
+                                          lims={'Precision': (0.0, 0.80, 8, 2, 0.5), 'Recall': (0.0, 0.96, 8, 2, 0.5), 'F1': (0.0, 0.48, 8, 2, 0.5)}),  # eight intervals in every panel, small space below zero
+        's2': lambda: fig_box_bar.bar_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S2_temporal_grouped_bars', prefix=False,
+                                          lims={'Precision': (0.15, 0.35, 6, 3), 'Recall': (0.30, 0.60, 6, 2), 'F1': (0.20, 0.40, 6, 3)}),  # six intervals, truncated bars
     }
-    for s in ('s2', 's3', 's4', 's7', 's8', 's9'):
+    for s in ('s3', 's4', 's6', 's7', 's8', 's9'):
         jobs[s] = getattr(fig_supp, s)
     for stage in args.only.split(','):
         try:
@@ -46,8 +49,6 @@ def main():
             print(f'{stage}: done', flush=True)
         except FileNotFoundError as error:
             print(f'{stage}: skipped, missing input ({error.filename})', flush=True)
-    for ext in ('svg', 'png'):
-        shutil.copy(HERE / 'paper_figures' / 'templates' / f'Fig2_model_categories.{ext}', common.OUT_F + f'Fig2_model_categories.{ext}')
 
 
 if __name__ == '__main__':

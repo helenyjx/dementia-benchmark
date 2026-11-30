@@ -119,7 +119,7 @@ def build(tracker_path):
                   int((death & observed_case).sum()), int((death & ~observed_case).sum())]
         assert counts[0] == counts[1] + counts[6] + counts[7] + counts[8]
         assert counts[1] == counts[2] + counts[4] and counts[8] == counts[9] + counts[10]
-        # Supplementary Table S1 lists the mutually exclusive categories only.
+        # Supplementary Table S12 lists the mutually exclusive categories only.
         s1[window] = [counts[i] for i in (0, 1, 2, 4, 6, 7, 8)]
         complete = base[predictors].notna().all(axis=1)
         n_interviewed = int(interviewed.sum())
@@ -159,7 +159,7 @@ def build(tracker_path):
         ("Died by the final wave", "Excluded", ""),
     ]
     s1_frame = pd.DataFrame(descriptions, columns=["Category", "Classification", "Row type"]).assign(**s1)
-    atomic_csv(s1_frame, table_dir / "S1_outcome_flow.csv")
+    atomic_csv(s1_frame, table_dir / "outcome_flow_counts.csv")
     atomic_csv(pd.DataFrame(flow_rows), table_dir / "participant_flow.csv")
     (cohort_dir / "manifest.json").write_text(json.dumps({
         "baseline": "age > 50 and observed dementia-free at baseline",

@@ -32,8 +32,8 @@ def write():
                     distributions.append({**base, "level": level, "count": count, "fraction_total": count/n})
                 distributions.append({**base, "level": "(missing)", "count": n-len(observed),
                                       "fraction_total": (n-len(observed))/n})
-    atomic_csv(pd.DataFrame(summaries), ARTIFACTS / "tables/S9_predictor_summary.csv")
-    atomic_csv(pd.DataFrame(distributions), ARTIFACTS / "tables/S10_predictor_distribution.csv")
+    atomic_csv(pd.DataFrame(summaries), ARTIFACTS / "tables/predictor_summary.csv")
+    atomic_csv(pd.DataFrame(distributions), ARTIFACTS / "tables/predictor_distribution.csv")
 
 
 if __name__ == "__main__":

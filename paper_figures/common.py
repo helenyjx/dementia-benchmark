@@ -75,9 +75,9 @@ def strat(h, s):
     return pd.concat(out)
 
 
-def boxes(ax, data, positions, fc, ec, width=0.5, lw=1.3):
+def boxes(ax, data, positions, fc, ec, width=0.5, lw=1.0):
     bp = ax.boxplot(data, positions=positions, widths=width, patch_artist=True, showfliers=True,
-                    flierprops=dict(marker='o', markersize=3.5, markerfacecolor='none', markeredgewidth=1.0))
+                    flierprops=dict(marker='o', markersize=3.5, markerfacecolor='none', markeredgewidth=0.8))
     for i, b in enumerate(bp['boxes']):
         b.set_facecolor(fc[i]); b.set_edgecolor(ec[i]); b.set_linewidth(lw); b.set_alpha(None)
     for k in ('whiskers', 'caps'):
@@ -97,4 +97,4 @@ def style_cat(ax, labels, rot=45):
     ax.set_axisbelow(True)
     ax.tick_params(axis='y', labelsize=10)
     for s in ax.spines.values():
-        s.set_linewidth(0.8)
+        s.set_linewidth(0.6)

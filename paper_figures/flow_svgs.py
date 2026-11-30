@@ -1,4 +1,4 @@
-"""Fig. 1 (study workflow) and Supplementary Fig. S1 (participant flow).
+"""Fig. 1 (study workflow) and Supplementary Fig. S5 (participant flow).
 
 The two drawings are editable SVG templates. This script replaces every count in them with the audited
 values from ``participant_flow.csv`` (and the split sizes derived from them), rebuilds the 3 x 3 grid of the most
@@ -92,7 +92,7 @@ def fig1():
 
 def s1():
     flow = flow_table()
-    svg = (TEMPLATES / 'S1_template.svg').read_text(encoding='utf-8')
+    svg = (TEMPLATES / 'S5_template.svg').read_text(encoding='utf-8')
     order = [('2000 baseline', 6), ('2000 baseline', 8), ('2010 baseline', 6), ('2010 baseline', 8)]
     base = [('2000 baseline', 6), ('2010 baseline', 6)]
     svg = seq(svg, r'interviewed, n = [\d,]+', [f'interviewed, n = {n(flow[k]["interviewed at baseline"])}' for k in base])
@@ -126,9 +126,9 @@ def rasterize(svg_path, png_path, width, height, scale, chrome):
                    check=True, capture_output=True)
 
 
-def main(which=('fig1', 's1'), chrome=None):
+def main(which=('fig1', 's5'), chrome=None):
     chrome = find_chrome(chrome)
-    jobs = {'fig1': (fig1, Path(OUT_F) / 'Fig1_workflow'), 's1': (s1, Path(OUT_S) / 'S1_sample_flow')}
+    jobs = {'fig1': (fig1, Path(OUT_F) / 'Fig1_workflow'), 's5': (s1, Path(OUT_S) / 'S5_sample_flow')}
     for key in which:
         build, stem = jobs[key]
         svg, (w, h, sc) = build()

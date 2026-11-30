@@ -1,33 +1,53 @@
-Validation,Horizon,Model,n,Cases,Prevalence (%),Accuracy (%)
-Internal (2000 cohort),6-year,TabICL,"2,650",236,8.9,86.7 (84.7 to 88.7)
-Internal (2000 cohort),6-year,CatBoost,"2,650",236,8.9,87.5 (85.8 to 89.2)
-Internal (2000 cohort),6-year,LightGBM,"2,650",236,8.9,85.4 (82.4 to 88.3)
-Internal (2000 cohort),6-year,Penalized LR,"2,650",236,8.9,87.4 (85.8 to 89.0)
-Internal (2000 cohort),6-year,RealMLP,"2,650",236,8.9,83.5 (73.0 to 94.0)
-Internal (2000 cohort),6-year,GAT,"2,650",236,8.9,89.2 (86.2 to 92.3)
-Internal (2000 cohort),6-year,Decision tree,"2,650",236,8.9,83.1 (79.3 to 86.9)
-Internal (2000 cohort),6-year,Gaussian NB,"2,650",236,8.9,79.8 (75.6 to 84.0)
-Internal (2000 cohort),8-year,TabICL,"2,448",262,10.7,85.6 (82.6 to 88.6)
-Internal (2000 cohort),8-year,CatBoost,"2,448",262,10.7,84.0 (81.2 to 86.7)
-Internal (2000 cohort),8-year,LightGBM,"2,448",262,10.7,86.1 (83.3 to 88.8)
-Internal (2000 cohort),8-year,Penalized LR,"2,448",262,10.7,84.8 (81.7 to 87.8)
-Internal (2000 cohort),8-year,RealMLP,"2,448",262,10.7,83.0 (75.2 to 90.8)
-Internal (2000 cohort),8-year,GAT,"2,448",262,10.7,80.7 (68.8 to 92.6)
-Internal (2000 cohort),8-year,Decision tree,"2,448",262,10.7,80.1 (75.7 to 84.5)
-Internal (2000 cohort),8-year,Gaussian NB,"2,448",262,10.7,74.0 (71.6 to 76.4)
-Temporal (2010 cohort),6-year,TabICL,"14,123","1,163",8.2,87.4 (86.9 to 88.0)
-Temporal (2010 cohort),6-year,CatBoost,"14,123","1,163",8.2,88.0 (87.4 to 88.5)
-Temporal (2010 cohort),6-year,LightGBM,"14,123","1,163",8.2,86.9 (86.3 to 87.5)
-Temporal (2010 cohort),6-year,Penalized LR,"14,123","1,163",8.2,88.7 (88.2 to 89.2)
-Temporal (2010 cohort),6-year,RealMLP,"14,123","1,163",8.2,85.1 (84.5 to 85.7)
-Temporal (2010 cohort),6-year,GAT,"14,123","1,163",8.2,82.3 (81.7 to 83.0)
-Temporal (2010 cohort),6-year,Decision tree,"14,123","1,163",8.2,81.2 (80.5 to 81.9)
-Temporal (2010 cohort),6-year,Gaussian NB,"14,123","1,163",8.2,79.1 (78.4 to 79.8)
-Temporal (2010 cohort),8-year,TabICL,"11,603","1,039",9.0,85.8 (85.2 to 86.5)
-Temporal (2010 cohort),8-year,CatBoost,"11,603","1,039",9.0,85.1 (84.4 to 85.7)
-Temporal (2010 cohort),8-year,LightGBM,"11,603","1,039",9.0,86.0 (85.4 to 86.7)
-Temporal (2010 cohort),8-year,Penalized LR,"11,603","1,039",9.0,85.8 (85.2 to 86.5)
-Temporal (2010 cohort),8-year,RealMLP,"11,603","1,039",9.0,87.1 (86.4 to 87.7)
-Temporal (2010 cohort),8-year,GAT,"11,603","1,039",9.0,87.2 (86.6 to 87.8)
-Temporal (2010 cohort),8-year,Decision tree,"11,603","1,039",9.0,79.0 (78.2 to 79.8)
-Temporal (2010 cohort),8-year,Gaussian NB,"11,603","1,039",9.0,73.1 (72.2 to 74.0)
+Baseline sample,Horizon,Characteristic,Complete predictors,Incomplete predictors,Standardized difference,n complete / incomplete
+2000 baseline,6-year,incident dementia (%),7.7,16.0,0.26,"11,228 / 2,018"
+2000 baseline,6-year,age (years),65.6,65.7,0.02,"11,228 / 2,018"
+2000 baseline,6-year,female (%),61.1,46.6,-0.29,"11,228 / 2,018"
+2000 baseline,6-year,proxy interview (%),0.0,40.6,1.17,"11,228 / 2,018"
+2000 baseline,6-year,non-Hispanic Black (%),11.0,17.8,0.20,"11,228 / 2,018"
+2000 baseline,6-year,Hispanic (%),6.8,12.4,0.19,"11,228 / 2,018"
+2000 baseline,6-year,education 13+ years (%),41.6,31.0,-0.22,"11,228 / 2,018"
+2000 baseline,6-year,fair or poor self-rated health (%),20.0,29.7,0.23,"11,228 / 2,018"
+2000 baseline,6-year,any ADL difficulty (%),10.8,14.4,0.11,"11,228 / 2,018"
+2000 baseline,6-year,number of mobility difficulties (0-5),0.78,1.00,0.17,"11,228 / 2,018"
+2000 baseline,6-year,ever stroke (%),4.60,5.75,0.05,"11,228 / 2,018"
+2000 baseline,6-year,ever diabetes (%),11.9,14.7,0.08,"11,228 / 2,018"
+2000 baseline,6-year,"hospital stay, previous 2 years (%)",20.3,24.8,0.11,"11,228 / 2,018"
+2010 baseline,6-year,incident dementia (%),7.0,13.8,0.22,"11,535 / 2,588"
+2010 baseline,6-year,age (years),64.2,66.2,0.19,"11,535 / 2,588"
+2010 baseline,6-year,female (%),58.4,58.7,0.01,"11,535 / 2,588"
+2010 baseline,6-year,proxy interview (%),0.0,13.3,0.55,"11,535 / 2,588"
+2010 baseline,6-year,non-Hispanic Black (%),18.1,21.8,0.09,"11,535 / 2,588"
+2010 baseline,6-year,Hispanic (%),12.2,20.8,0.23,"11,535 / 2,588"
+2010 baseline,6-year,education 13+ years (%),52.2,40.0,-0.25,"11,535 / 2,588"
+2010 baseline,6-year,fair or poor self-rated health (%),22.1,33.7,0.26,"11,535 / 2,588"
+2010 baseline,6-year,any ADL difficulty (%),11.8,18.7,0.19,"11,535 / 2,588"
+2010 baseline,6-year,number of mobility difficulties (0-5),0.89,1.21,0.23,"11,535 / 2,588"
+2010 baseline,6-year,ever stroke (%),5.22,6.99,0.07,"11,535 / 2,588"
+2010 baseline,6-year,ever diabetes (%),19.1,23.1,0.10,"11,535 / 2,588"
+2010 baseline,6-year,"hospital stay, previous 2 years (%)",23.1,27.3,0.10,"11,535 / 2,588"
+2000 baseline,8-year,incident dementia (%),9.2,19.0,0.28,"10,396 / 1,840"
+2000 baseline,8-year,age (years),65.0,65.1,0.01,"10,396 / 1,840"
+2000 baseline,8-year,female (%),61.6,46.7,-0.30,"10,396 / 1,840"
+2000 baseline,8-year,proxy interview (%),0.0,40.2,1.16,"10,396 / 1,840"
+2000 baseline,8-year,non-Hispanic Black (%),11.4,18.1,0.19,"10,396 / 1,840"
+2000 baseline,8-year,Hispanic (%),7.0,12.6,0.19,"10,396 / 1,840"
+2000 baseline,8-year,education 13+ years (%),42.0,32.2,-0.20,"10,396 / 1,840"
+2000 baseline,8-year,fair or poor self-rated health (%),19.0,28.3,0.22,"10,396 / 1,840"
+2000 baseline,8-year,any ADL difficulty (%),10.2,13.3,0.10,"10,396 / 1,840"
+2000 baseline,8-year,number of mobility difficulties (0-5),0.74,0.93,0.15,"10,396 / 1,840"
+2000 baseline,8-year,ever stroke (%),4.34,5.00,0.03,"10,396 / 1,840"
+2000 baseline,8-year,ever diabetes (%),11.3,14.5,0.09,"10,396 / 1,840"
+2000 baseline,8-year,"hospital stay, previous 2 years (%)",19.6,23.1,0.09,"10,396 / 1,840"
+2010 baseline,8-year,incident dementia (%),7.9,14.0,0.20,"9,624 / 1,979"
+2010 baseline,8-year,age (years),63.8,65.2,0.14,"9,624 / 1,979"
+2010 baseline,8-year,female (%),58.8,59.5,0.01,"9,624 / 1,979"
+2010 baseline,8-year,proxy interview (%),0.0,11.8,0.52,"9,624 / 1,979"
+2010 baseline,8-year,non-Hispanic Black (%),18.4,22.9,0.11,"9,624 / 1,979"
+2010 baseline,8-year,Hispanic (%),12.6,22.2,0.26,"9,624 / 1,979"
+2010 baseline,8-year,education 13+ years (%),53.4,40.2,-0.27,"9,624 / 1,979"
+2010 baseline,8-year,fair or poor self-rated health (%),21.1,34.0,0.29,"9,624 / 1,979"
+2010 baseline,8-year,any ADL difficulty (%),11.3,18.8,0.21,"9,624 / 1,979"
+2010 baseline,8-year,number of mobility difficulties (0-5),0.85,1.20,0.25,"9,624 / 1,979"
+2010 baseline,8-year,ever stroke (%),4.78,6.57,0.08,"9,624 / 1,979"
+2010 baseline,8-year,ever diabetes (%),18.8,23.3,0.11,"9,624 / 1,979"
+2010 baseline,8-year,"hospital stay, previous 2 years (%)",22.3,27.2,0.11,"9,624 / 1,979"
