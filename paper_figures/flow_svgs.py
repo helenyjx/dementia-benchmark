@@ -126,17 +126,38 @@ def rasterize(svg_path, png_path, width, height, scale, chrome):
                    check=True, capture_output=True)
 
 
-def main(which=('fig1', 's5'), chrome=None):
+def rasterize_scaled(svg_text, png_path, width, height, scale, chrome, font_scale):
+    """Rasterize an SVG after scaling every <text> about its own centre. Returns the SVG with the scaling applied."""
+    body = svg_text.split('?>', 1)[1] if svg_text.lstrip().startswith('<?xml') else svg_text
+    body = body.replace('<svg ', f'<svg width="{width}" height="{height}" style="display:block" ', 1)
+    script = ("<script>const K=%s;document.querySelectorAll('svg text').forEach(t=>{const b=t.getBBox();if(!b.width)return;"
+              "const cx=b.x+b.width/2,cy=b.y+b.height/2;t.setAttribute('transform',(t.getAttribute('transform')||'')"
+              "+' translate('+cx+' '+cy+') scale('+K+') translate('+(-cx)+' '+(-cy)+')');});</script>" % font_scale)
+    tmp = Path(tempfile.mkdtemp()) / 'page.html'
+    tmp.write_text(f'<html><body style="margin:0;background:#fff">{body}{script}</body></html>', encoding='utf-8')
+    common_args = [chrome, '--headless=new', '--disable-gpu', '--virtual-time-budget=3000']
+    subprocess.run(common_args + ['--hide-scrollbars', f'--force-device-scale-factor={scale}',
+                                  f'--window-size={int(round(width))},{int(round(height))}', f'--screenshot={png_path}', f'file://{tmp}'],
+                   check=True, capture_output=True)
+    dom = subprocess.run(common_args + ['--dump-dom', f'file://{tmp}'], check=True, capture_output=True, text=True).stdout
+    found = re.search(r'<svg\b.*</svg>', dom, flags=re.S)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + found.group(0).replace(f' width="{width}" height="{height}" style="display:block"', '', 1)
+
+
+def main(which=('fig1', 's5'), chrome=None, font_scale=1.0):
     chrome = find_chrome(chrome)
     jobs = {'fig1': (fig1, Path(OUT_F) / 'Fig1_workflow'), 's5': (s1, Path(OUT_S) / 'S5_sample_flow')}
     for key in which:
         build, stem = jobs[key]
         svg, (w, h, sc) = build()
         stem.with_suffix('.svg').write_text(svg, encoding='utf-8')
-        if chrome:
-            rasterize(stem.with_suffix('.svg').resolve(), stem.with_suffix('.png').resolve(), w, h, sc, chrome)
-        else:
+        if not chrome:
             print(f'{key}: SVG written; no Chromium/Chrome found for the PNG (set --chrome or CHROME)')
+        elif key == 's5' and font_scale != 1:
+            scaled = rasterize_scaled(svg, stem.with_suffix('.png').resolve(), w, h, sc, chrome, font_scale)
+            stem.with_suffix('.svg').write_text(scaled, encoding='utf-8')
+        else:
+            rasterize(stem.with_suffix('.svg').resolve(), stem.with_suffix('.png').resolve(), w, h, sc, chrome)
 
 
 if __name__ == '__main__':

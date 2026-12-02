@@ -1,3 +1,4 @@
+import os
 from common import *
 from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
@@ -8,6 +9,16 @@ def clean(ax,left_only=True):
 def save(fig,name):
     for e in ('png','svg'): fig.savefig(OUT_S+name+'.'+e,dpi=300)
     plt.close(fig)
+
+def nice_axis(vmin,vmax,n,steps=(0.5,1,2,2.5,3,4,5,6,8,10,15,20),floor_zero=False):
+    """n equal intervals with round end points covering [vmin, vmax]; returns (lo, hi, ticks, label format)."""
+    for st in steps:
+        lo=np.floor(vmin/st+1e-9)*st
+        if floor_zero: lo=min(lo,0.0)
+        hi=lo+n*st
+        if hi>=vmax-1e-9: break
+    ticks=lo+st*np.arange(n+1); dec=0 if float(st).is_integer() else 1
+    return lo,hi,ticks,dec
 def sqleg(fig,items,y,x0,fs=10):
     pass
 # ---------- S6 imputation comparison
@@ -22,8 +33,8 @@ def s6():
             boxes(ax,[D[k][D[k].model==m][met].values for m in MODELS],pos,[fc]*8,[ec]*8,width=0.21,lw=0.8)
         style_cat(ax,MODELS); ax.set_xlim(-0.6,7.6); ax.set_title(met,fontsize=13.2,pad=8)
         lo,hi=S6_AXES[met]; ax.set_ylim(lo,hi); ax.set_yticks(np.round(np.linspace(lo,hi,7),3))  # six intervals in every panel
-        ax.annotate('abc'[['AUPRC','AUROC','Accuracy'].index(met)],xy=(0,1),xycoords='axes fraction',xytext=(-36,0),textcoords='offset points',fontsize=15,fontweight='bold',ha='center',va='center',annotation_clip=False)
-    fig.subplots_adjust(left=0.05,right=0.995,top=0.92,bottom=0.30,wspace=0.26)
+        ax.annotate('abc'[['AUPRC','AUROC','Accuracy'].index(met)],xy=(0,1),xycoords='axes fraction',xytext=(-50,0),textcoords='offset points',fontsize=15,fontweight='bold',ha='center',va='center',annotation_clip=False)
+    fig.subplots_adjust(left=0.062,right=0.995,top=0.92,bottom=0.30,wspace=0.26)
     fig.legend(handles=[Rectangle((0,0),1,1,fc=v[0],ec=v[0]) for v in S.values()],labels=[v[2] for v in S.values()],loc='lower center',ncol=3,frameon=False,fontsize=10,handlelength=3,bbox_to_anchor=(0.5,0.0))
     save(fig,'S6_imputation_comparison_all_8_models')
 # ---------- S7 complete-case
@@ -42,21 +53,27 @@ def s7():
                     ax.plot([row.ci_low*100,row.ci_high*100],[y+off]*2,color=cd[m],lw=1.2,solid_capstyle='butt')
                     ax.plot(row.estimate*100,y+off,'o',ms=4.5,mfc=cd[m] if filled else 'white',mec=cd[m],mew=1.2)
             clean(ax); ax.set_yticks(ys); ax.set_ylim(-0.6,7.6)
-            ax.set_yticklabels([pn(m) for m in order] if c==0 else [],fontsize=11)
+            ax.set_yticklabels([pn(m) for m in order] if c==0 else [],fontsize=9)
             if c>0: ax.tick_params(axis='y',length=0)
             ax.xaxis.grid(True,color=GRID,lw=0.6); ax.set_axisbelow(True)
-            ax.xaxis.set_major_locator(plt.MaxNLocator(4))
+            vals=df[(df.horizon==h)&(df.metric==met)]
+            lo,hi,tk,dec=nice_axis(vals.ci_low.min()*100,vals.ci_high.max()*100,5,steps=(1,2,3,4,5,6,8,10))
+            ax.set_xlim(lo,hi); ax.set_xticks(tk); ax.set_xticklabels([f'{v:.{dec}f}' for v in tk])
             ax.set_title(f'{h}-year horizon\n{kind} {met} (%)',fontsize=11,pad=6)
-    fig.subplots_adjust(left=0.085,right=0.995,top=0.82,bottom=0.07,wspace=0.12,hspace=0.45)
+    fig.subplots_adjust(left=0.095,right=0.985,top=0.82,bottom=0.07,wspace=0.12,hspace=0.45)
+    K=float(os.environ.get('FONT_SCALE','1'))   # the font scale is applied when the figure is saved, so text widths are measured with it
     fig.legend(handles=[Line2D([],[],color=GR,marker='o',mfc=GR,lw=1.5,ms=5),Line2D([],[],color=GR,marker='o',mfc='white',lw=1.5,ms=5)],labels=['All participants (primary)','Complete predictors'],loc='upper center',ncol=2,frameon=False,fontsize=9,bbox_to_anchor=(0.5,1.0))
     ov=fig.add_axes([0,0,1,1],facecolor='none'); ov.axis('off'); ov.set_xlim(0,1); ov.set_ylim(0,1)
-    ov.text(0.085,0.932,'Model colors (6-year | 8-year):',fontsize=9,va='center',ha='left')
-    x=0.265
+    rend=fig.canvas.get_renderer()
+    def tw(t): return t.get_window_extent(rend).width/fig.bbox.width*K
+    LG=8
+    t0=ov.text(0.095,0.932,'Model colors (6-year | 8-year):',fontsize=LG,va='center',ha='left')
+    x=0.095+tw(t0)+0.010
     for m in PANEL:
         ov.add_patch(Rectangle((x,0.9245),0.0075,0.015,color=COL[m],lw=0))
         ov.add_patch(Rectangle((x+0.0095,0.9245),0.0075,0.015,color=LCOL[m],lw=0))
-        ov.text(x+0.0215,0.932,pn(m),fontsize=9,va='center',ha='left')
-        x+=0.0215+0.0052*len(pn(m))+0.014
+        t=ov.text(x+0.0215,0.932,pn(m),fontsize=LG,va='center',ha='left')
+        x+=0.0215+tw(t)+0.010
     save(fig,'S7_complete_case_sensitivity_CI')
 # ---------- S8 decision curves
 def s8():
@@ -75,8 +92,9 @@ def s8():
         ax.yaxis.grid(True,color=GRID,lw=0.6); ax.set_axisbelow(True)
         ax.set_title(pn(m),fontsize=11,pad=6)
         if i%4==0: ax.set_ylabel('Net benefit',fontsize=10,color=GR)
+        ax.tick_params(axis='x',labelbottom=True)
         if i//4==1: ax.set_xlabel('Risk threshold (%)',fontsize=10,color=GR)
-    fig.subplots_adjust(left=0.065,right=0.995,top=0.94,bottom=0.2,wspace=0.1,hspace=0.45)
+    fig.subplots_adjust(left=0.065,right=0.985,top=0.94,bottom=0.2,wspace=0.1,hspace=0.45)
     ov=fig.add_axes([0,0,1,1],facecolor='none'); ov.axis('off'); ov.set_xlim(0,1); ov.set_ylim(0,1)
     y=0.055; x=0.14
     for cd,lab,xx in [(COL,'6-year model',0.14),(LCOL,'8-year model',0.355)]:
@@ -104,8 +122,9 @@ def s3():
         ax.grid(True,color=GRID,lw=0.6); ax.set_axisbelow(True); ax.tick_params(labelsize=11)
         ax.set_title(pn(m),fontsize=11,pad=6)
         if i%4==0: ax.set_ylabel('Observed incidence',fontsize=11,color=GR)
+        ax.tick_params(axis='x',labelbottom=True)
         if i//4==1: ax.set_xlabel('Mean predicted risk',fontsize=11,color=GR)
-    fig.subplots_adjust(left=0.075,right=0.995,top=0.9,bottom=0.1,wspace=0.13,hspace=0.14)
+    fig.subplots_adjust(left=0.075,right=0.985,top=0.9,bottom=0.1,wspace=0.17,hspace=0.26)
     ov=fig.add_axes([0,0,1,1],facecolor='none'); ov.axis('off'); ov.set_xlim(0,1); ov.set_ylim(0,1)
     for cd,lab,xx in [(COL,'6-year horizon',0.35),(LCOL,'8-year horizon',0.53)]:
         for i,m in enumerate(MODELS): ov.add_patch(Rectangle((xx+i*0.0075,0.97),0.0055,0.016,color=cd[m],lw=0))
@@ -123,35 +142,39 @@ def s9():
         ax.barh(range(10),b.importance_AUPRC_drop*100,height=0.62,color=COL[m])
         ax.errorbar(b.importance_AUPRC_drop*100,range(10),xerr=[(b.importance_AUPRC_drop-b.ci_low)*100,(b.ci_high-b.importance_AUPRC_drop)*100],fmt='none',ecolor='#262626',elinewidth=0.9,capsize=0)
         ax.set_yticks(range(10)); ax.set_yticklabels([lab(v) for v in b.variable],fontsize=9.3,color='#0b0b0b'); ax.set_ylim(-0.6,9.6)
-        clean(ax); ax.xaxis.grid(True,color=GRID,lw=0.6); ax.set_axisbelow(True); ax.xaxis.set_major_locator(plt.MaxNLocator(3))
+        clean(ax); ax.xaxis.grid(True,color=GRID,lw=0.6); ax.set_axisbelow(True); lo,hi,tk,dec=nice_axis(min(0,(b.ci_low*100).min()),(b.ci_high*100).max(),3,steps=(0.5,1,1.5,2,2.5,3,4,5,6,8,10),floor_zero=True)
+        ax.set_xlim(lo,hi); ax.set_xticks(tk); ax.set_xticklabels([f'{v:.{dec}f}' for v in tk])
         ax.set_title(f'{pn(m)}\nAge (rank 1): {a.importance_AUPRC_drop*100:.1f} ({a.ci_low*100:.1f}–{a.ci_high*100:.1f})',fontsize=11,pad=6)
-    fig.subplots_adjust(left=0.115,right=0.972,top=0.9,bottom=0.1,wspace=1.25,hspace=0.45)
-    fig.text(0.5,0.02,'Decrease in AUPRC (percentage points); lines indicate 95% household-bootstrap confidence intervals',ha='center',fontsize=11,color='#0b0b0b')
+    fig.subplots_adjust(left=0.12,right=0.955,top=0.9,bottom=0.075,wspace=1.62,hspace=0.45)
     save(fig,'S9_permutation_importance_CI')
 # ---------- S4 shap vs perm
 def s4():
     p=pd.read_csv(A+'importance_permutation_h6.csv'); s=pd.read_csv(A+'importance_shap_h6.csv'); ra=pd.read_csv(A+'importance_rank_agreement_h6.csv').set_index('model')
     order=['TabICL','CatBoost','LightGBM','LR','RealMLP','GAT','DT','GNB']
-    fig,axs=plt.subplots(3,3,figsize=(849.46/72,1006.15/72),dpi=300,sharex=True,sharey=True)
+    fig,axs=plt.subplots(3,3,figsize=(849.46/72,1006.15/72),dpi=300)
     for i,m in enumerate(order):
         ax=axs[i//3,i%3]; a=p[p.model==m].merge(s[s.model==m],on='variable',suffixes=('_p','_s'))
         approx='approx' in ra.loc[m,'method'] or 'Kernel' in ra.loc[m,'method']
         pts=a[['rank_p','rank_s']].drop_duplicates()
         ax.plot([0,60],[0,60],color=SP_C,lw=0.6,zorder=1)
-        if approx: ax.scatter(pts.rank_p,pts.rank_s,s=14,facecolors='none',edgecolors=COL[m],linewidths=0.8,zorder=3,alpha=0.85)
-        else: ax.scatter(pts.rank_p,pts.rank_s,s=14,color=COL[m],edgecolors='white',linewidths=0.4,zorder=3,alpha=0.85)
-        clean(ax); ax.set_xlim(-1,61); ax.set_ylim(61,-1); ax.grid(True,color=GRID,lw=0.6); ax.set_axisbelow(True)
-        ax.set_xticks(range(0,61,10)); ax.set_yticks(range(0,61,10)); ax.tick_params(labelsize=10)
+        if approx: ax.scatter(pts.rank_p,pts.rank_s,s=14,facecolors='none',edgecolors=COL[m],linewidths=0.8,zorder=3,alpha=0.85,clip_on=False)
+        else: ax.scatter(pts.rank_p,pts.rank_s,s=14,color=COL[m],edgecolors='white',linewidths=0.4,zorder=3,alpha=0.85,clip_on=False)
+        clean(ax); ax.set_xlim(0,60); ax.set_ylim(60,0); ax.grid(True,color=GRID,lw=0.6); ax.set_axisbelow(True)
+        ax.set_xticks(range(0,61,6)); ax.set_yticks(range(0,61,6)); ax.tick_params(labelsize=9)
         ax.set_title(f"{pn(m)}{' (approximate)' if approx else ''}\nSpearman {ra.loc[m,'spearman_rank_correlation']:.2f}; top 10 shared: {ra.loc[m,'shared_top10']}",fontsize=11,pad=4)
         nt=int((a.rank_s.duplicated(keep=False)).sum())
         if m=='DT':
             tied=a.groupby('rank_s').size(); k=int(tied.max())
             if k>1: ax.text(0.98,0.97,f'{k} predictors not used by\nthe model are tied\n(one point)',transform=ax.transAxes,fontsize=6.6,ha='right',va='top',color='#333333')
     axs[2,2].axis('off')
-    axs[2,2].text(0.0,0.9,'Filled: exact SHAP\nOpen: approximate SHAP\n(KernelSHAP, 500 participants)',fontsize=8,va='top',color='#333333',transform=axs[2,2].transAxes)
-    fig.subplots_adjust(left=0.065,right=0.995,top=0.965,bottom=0.045,wspace=0.07,hspace=0.18)
-    fig.text(0.015,0.5,'SHAP rank',rotation=90,fontsize=8,va='center',color='#333333')
-    fig.text(0.5,0.012,'Permutation-importance rank',ha='center',fontsize=8,color='#333333')
+    lg_h=[Line2D([0],[0],marker='o',ls='none',markersize=7,markerfacecolor='#444444',markeredgecolor='white',markeredgewidth=0.4),
+          Line2D([0],[0],marker='o',ls='none',markersize=7,markerfacecolor='none',markeredgecolor='#444444',markeredgewidth=1.0),
+          Line2D([0],[0],color=SP_C,lw=1.0)]
+    lg_l=['Exact SHAP','Approximate SHAP\n(KernelSHAP, 500 participants)','Perfect agreement\n(SHAP rank = permutation rank)']
+    lg=axs[2,2].legend(lg_h,lg_l,loc='upper left',bbox_to_anchor=(0.02,1.0),fontsize=8,frameon=True,fancybox=False,edgecolor=SP_C,framealpha=1,title='Each point is one predictor',title_fontsize=8,labelspacing=1.1,handletextpad=0.8,borderpad=0.9,alignment='left')
+    lg.get_frame().set_linewidth(0.6)
+    fig.subplots_adjust(left=0.075,right=0.985,top=0.935,bottom=0.04,wspace=0.28,hspace=0.27)
+    fig.text(0.012,0.5,'SHAP rank',rotation=90,fontsize=8,va='center',color='#333333')
     save(fig,'S4_shap_vs_permutation')
 if __name__=='__main__':
     import sys
