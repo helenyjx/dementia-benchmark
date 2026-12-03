@@ -1,14 +1,8 @@
-# HRS data and derived participant-level material
-data/*
-!data/README.md
-artifacts/*
-!artifacts/README.md
+# HRS data and everything derived from it
+data/
+artifacts/
 outputs/
-packages/
-tmp/
 __pycache__/
-.venv*/
 .ipynb_checkpoints/
+.venv*/
 .DS_Store
-.Rhistory
-.RData

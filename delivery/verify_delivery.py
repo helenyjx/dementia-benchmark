@@ -51,7 +51,7 @@ def main():
         tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
     else:
         tracked=[str(p.relative_to(ROOT)) for p in ROOT.glob('*.py')]
-        for folder in ['model','train','inference','cluster','artifacts','tools']:
+        for folder in ['model','train','inference','figures','preprocessing']:
             tracked.extend(str(p.relative_to(ROOT)) for p in (ROOT/folder).rglob('*.py'))
     source_count=0
     for name in tracked:

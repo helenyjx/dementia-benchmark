@@ -24,7 +24,7 @@ CORE_ITEMS = {
 DONT_DO = 7
 
 
-def read_core_answers(wave, original_dir='data/original data'):
+def read_core_answers(wave, original_dir='../data/original data'):
     """Return a DataFrame with hhidpn and the raw core answer for each functional item (columns = RAND item names)."""
     da, dct, items = CORE_ITEMS[wave]
     with open(f'{original_dir}/{dct}') as f:
