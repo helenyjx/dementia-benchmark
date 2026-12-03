@@ -19,7 +19,7 @@ def box_fig(metrics,titles,fname,h=6,prefix=True,lims=None):
         if not prefix: letter(ax,k,off=-50)
         ax.set_title((f"({'abc'[k]}) " if prefix else '')+t,fontsize=14,pad=8)
     fig.subplots_adjust(left=0.065 if not prefix else 0.035,right=0.995,top=0.90,bottom=0.27 if not prefix else 0.195,wspace=0.26 if not prefix else 0.17)
-    for e in ('png','svg'): fig.savefig(fname+'.'+e,dpi=300)
+    for e in ('png',): fig.savefig(fname+'.'+e,dpi=300)
     plt.close(fig)
 def legend_big(fig,y=0.945,size=12):
     """Centered one-line legend: dark squares for the 6-year bars and light squares for the 8-year bars."""
@@ -53,7 +53,7 @@ def bar_fig(metrics,titles,fname,prefix=True,lims=None):
         ax.set_title((f"({'abc'[k]}) " if prefix else '')+ti,fontsize=14,pad=10)
     fig.subplots_adjust(left=0.065 if not prefix else 0.035,right=0.995,top=0.80,bottom=0.24 if not prefix else 0.173,wspace=0.34 if not prefix else 0.17)
     legend_big(fig)
-    for e in ('png','svg'): fig.savefig(fname+'.'+e,dpi=300)
+    for e in ('png',): fig.savefig(fname+'.'+e,dpi=300)
     plt.close(fig)
 if __name__=='__main__':
     box_fig(['AUPRC','AUROC','Accuracy'],['AUPRC','AUROC','Accuracy'],OUT_F+'Fig3_internal_boxplots')

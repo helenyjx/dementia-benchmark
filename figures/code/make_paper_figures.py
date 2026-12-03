@@ -1,12 +1,13 @@
 """Rebuild the manuscript figures (Fig. 1-5 and Supplementary Fig. S1-S9) from the saved results.
 
-    python make_paper_figures.py --result /path/to/result --output outputs/paper_figures
+    python figures/code/make_paper_figures.py --result /path/to/result --output outputs/paper_figures
 
 ``--result`` is the result package (or the ``artifacts/`` tree of a full run) containing ``tables/audited_sources``,
 ``predictions/final/h{6,8}/<model>/metrics.csv`` and ``imputation_comparison/final/h6/<model>/*.csv``.
 Figures whose inputs are missing are skipped with a message. Fig. 1-5 are drawn at print size (6.5 in wide, text 7-12 pt)
-by ``paper_figures/fig1_layouts.py`` (vertical and horizontal Fig. 1) and ``paper_figures/main_figures.py``.
-PNG rasterization of Supplementary Fig. S5 needs a headless Chrome/Chromium (``--chrome``).
+by ``fig1_layouts.py`` (vertical and horizontal Fig. 1) and ``main_figures.py``.
+Supplementary Fig. S5 is drawn from ``S5_template.svg`` and rasterized with a headless Chrome/Chromium (``--chrome``).
+All figures are written as PNG.
 """
 import argparse
 import os
@@ -24,11 +25,11 @@ def main():
     ap.add_argument('--result', type=Path, required=True)
     ap.add_argument('--output', type=Path, default=Path('outputs/paper_figures'))
     ap.add_argument('--only', default=','.join(STAGES), help='comma-separated subset of: ' + ','.join(STAGES))
-    ap.add_argument('--chrome', help='Chrome/Chromium executable used to rasterize the two SVG drawings')
+    ap.add_argument('--chrome', help='Chrome/Chromium executable used to rasterize Supplementary Fig. S5')
     args = ap.parse_args()
     os.environ['HRS_RESULT'] = str(args.result.resolve())
     os.environ['HRS_FIGURE_OUT'] = str(args.output.resolve())
-    sys.path.insert(0, str(HERE / 'paper_figures'))
+    sys.path.insert(0, str(HERE))
     import common
     import font_scale  # noqa: F401  (scales text when a figure is saved, see FONT_SCALE)
     import fig_box_bar, fig_supp, flow_svgs, main_figures, fig1_layouts

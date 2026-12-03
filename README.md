@@ -26,8 +26,8 @@ This repository contains the analysis code for the manuscript *Benchmarking Perf
 | `train/` | Cohort and outcome construction, training-only imputation, tuning and checkpoint writing |
 | `inference/` | Replay of saved models, verification, metrics and intervals, importance, SHAP, cohort and supplementary tables (`supplementary_tables.py` also writes the manuscript layouts of Supplementary Tables S12, S20, S21 and S23, using `manuscript_layout.json`) |
 | `run_benchmark.py`, `run_table_sources.py`, `artifact_store.py` | Resumable coordinator (CPU plus two GPU lanes) and the table-source stage |
-| `figures/` | Final manuscript figures (Fig. 1–5) and `figures/supplementary/` (Supplementary Fig. S1–S9), PNG and SVG, identical to the figures in the submitted documents |
-| `paper_figures/`, `make_paper_figures.py` | Scripts that rebuild these figures from the saved results. Fig. 1-5 are drawn at print size (Fig. 1 in `fig1_layouts.py`, Fig. 2-5 in `main_figures.py`) and the editable SVG template for Supplementary Fig. S5 is in `paper_figures/templates/`. The text of Supplementary Fig. S1–S9 is enlarged by the factors in `SUPP_FONT_SCALE` (`make_paper_figures.py`, applied by `paper_figures/font_scale.py`) |
+| `figures/` | Final manuscript figures (Fig. 1–5) and `figures/supplementary/` (Supplementary Fig. S1–S9), PNG, identical to the figures in the submitted documents |
+| `figures/code/` | Scripts that rebuild these figures from the saved results (`make_paper_figures.py`; `requirements.txt` lists the packages they need). Fig. 1–5 are drawn at print size (Fig. 1 in `fig1_layouts.py`, Fig. 2–5 in `main_figures.py`). Supplementary Fig. S5 is drawn from the editable SVG template `S5_template.svg`, which `flow_svgs.py` fills with the audited counts and rasterizes with a headless Chrome. The text of Supplementary Fig. S1–S9 is enlarged by the factors in `SUPP_FONT_SCALE` (`make_paper_figures.py`, applied by `font_scale.py`) |
 | `delivery/` | Saved aggregate results: audited source tables (including Table 1 and Supplementary Tables S1–S26), the manuscript layouts of Supplementary Tables S12, S20, S21 and S23, runtime summary and verification evidence |
 | `PREDICTOR_DICTIONARY.md` | Definitions, sources and coding of the 60 predictors |
 | `artifacts/`, `data/` | Output and input folders (ignored by Git; see their README files) |
@@ -40,7 +40,7 @@ Install the dependencies (`python -m pip install -r requirements-revised.txt`, p
 python run_benchmark.py --tracker /path/to/trk2022tr_r.dta --prepare-only   # cohorts, imputation caches, checks
 python run_benchmark.py --tracker /path/to/trk2022tr_r.dta                  # models, metrics, importance, tables
 python run_table_sources.py                                                 # missing-data comparison, predictor tables, final table sources
-python make_paper_figures.py --result artifacts --output outputs/paper_figures   # rebuilds the figures in figures/
+python figures/code/make_paper_figures.py --result artifacts --output outputs/paper_figures   # rebuilds the figures in figures/
 ```
 
 Software versions, seeds and saved configurations are listed in [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and in Supplementary Note 3, Section 3.9. Check `--help` before starting and do not run two coordinators at once. `python tools/verify_delivery.py` checks the saved aggregate results in `delivery/` against their recorded hashes without any HRS data.

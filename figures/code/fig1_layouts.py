@@ -202,7 +202,7 @@ def draw(stem):
         ax = fig.add_axes([(w - pw_in) / 2 / w, (top - ph_in) / h_in, pw_in / w, ph_in / h_in])
         P = Panel(ax, key, title, ph, tt, dv, tfs)
         fn(P) if key == 'A' else fn(P, d)
-    for ext in ('png', 'svg'):
+    for ext in ('png',):
         fig.savefig(stem + '.' + ext, dpi=300)
     plt.close(fig)
 

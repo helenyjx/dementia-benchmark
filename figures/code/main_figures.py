@@ -35,7 +35,7 @@ def style_axes(ax, labels, rot=45):
 
 
 def save(fig, stem):
-    for ext in ('png', 'svg'):
+    for ext in ('png',):
         fig.savefig(stem + '.' + ext, dpi=300)
     plt.close(fig)
 

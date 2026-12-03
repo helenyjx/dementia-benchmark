@@ -7,7 +7,7 @@ def clean(ax,left_only=True):
     for s in ('top','right','left','bottom'): ax.spines[s].set_visible(True); ax.spines[s].set_color(SP_C); ax.spines[s].set_linewidth(0.6)
     ax.tick_params(colors=GR,labelsize=9,width=0.6); 
 def save(fig,name):
-    for e in ('png','svg'): fig.savefig(OUT_S+name+'.'+e,dpi=300)
+    for e in ('png',): fig.savefig(OUT_S+name+'.'+e,dpi=300)
     plt.close(fig)
 
 def nice_axis(vmin,vmax,n,steps=(0.5,1,2,2.5,3,4,5,6,8,10,15,20),floor_zero=False):
