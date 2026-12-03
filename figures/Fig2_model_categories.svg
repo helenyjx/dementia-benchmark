@@ -234,7 +234,7 @@ L 200.881765 52.566137
    <g id="text_2">
     <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(62.599343 143.678496)">Penalized logistic regression</text>
     <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(76.935812 155.83725)">L1 / L2 regularization</text>
-    <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(42.289905 167.943598)">McCullagh (1989), Zou &amp; Hastie (2005)</text>
+    <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(20.556400 167.943598)">McCullagh &amp; Nelder (1989), Friedman et al. (2010)</text>
    </g>
    <g id="patch_9">
     <path d="M 44.122738 127.152 
@@ -788,9 +788,9 @@ z
     <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="350.908235" y="205.668352" transform="rotate(-0 350.908235 205.668352)">Deep Learning</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(286.386735 327.186902)">RealMLP: Holzmuller et al. (2024)</text>
+    <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(286.617400 327.186902)">RealMLP: Holzmüller et al. (2024)</text>
     <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(305.020517 339.295937)">TabICL: Qu et al. (2025)</text>
-    <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(297.456548 351.399598)">GAT: Velickovic et al. (2018)</text>
+    <text style="font-size: 8.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'" transform="translate(296.749300 351.399598)">GAT: Veličković et al. (2018)</text>
    </g>
   </g>
  </g>

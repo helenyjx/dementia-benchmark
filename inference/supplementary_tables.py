@@ -25,7 +25,7 @@ from train.cohorts import ARTIFACTS
 
 TABLES = ARTIFACTS / "tables"
 OUT = os.path.join(TABLES, 'supplementary')
-COHORT = {'temporal': '2010 cohort', 'internal': '2000 cohort'}
+COHORT = {'temporal': '2010 sample', 'internal': '2000 sample'}
 PCT = ('AUROC', 'AUPRC', 'Accuracy', 'Precision', 'Recall', 'F1')
 MAIN_METRICS = ['AUROC', 'AUPRC', 'Precision', 'Recall', 'F1', 'Brier', 'calibration_intercept',
                 'calibration_slope', 'OE_ratio']
@@ -153,6 +153,9 @@ def t11_complete_vs_incomplete():
         'n complete / incomplete': [f'{a:,} / {b:,}' for a, b in zip(d['n complete'], d['n incomplete'])]})
 
 
+GROUP_LABEL = {'new participant, development household': 'new participant from a previously represented household'}
+
+
 def t12_overlap():
     o = read('cohort_overlap.csv')
     b = ordered(read('temporal_by_overlap.csv'))
@@ -162,13 +165,13 @@ def t12_overlap():
         h, n = r['horizon (years)'], r['2010 analytic cohort']
         for g in groups:
             first = b[(b['h'] == h) & (b['group'] == g)].iloc[0]
-            row = {'Horizon': f'{h}-year', 'Group': g[0].upper() + g[1:],
+            row = {'Horizon': f'{h}-year', 'Group': GROUP_LABEL.get(g, g)[0].upper() + GROUP_LABEL.get(g, g)[1:],
                    'n (% of sample)': f'{r[g]:,} ({100 * r[g] / n:.1f})',
                    'Cases (%)': f'{first["cases"]:,} ({100 * first["cases"] / first["n"]:.1f})'}
             for _, m in b[(b['h'] == h) & (b['group'] == g)].iterrows():
                 row[f'{NAMES[m["model"]]} AUROC / AUPRC (%)'] = f'{m["AUROC"]:.1f} / {m["AUPRC"]:.1f}'
             rows.append(row)
-        rows.append({'Horizon': f'{h}-year', 'Group': 'Households in 2010 cohort, of which also in 2000 cohort',
+        rows.append({'Horizon': f'{h}-year', 'Group': 'Households in 2010 sample, of which also in 2000 sample',
                      'n (% of sample)': f'{r["households in 2010 cohort"]:,}, of which {r["of which also in 2000 cohort"]:,} '
                                         f'({100 * r["of which also in 2000 cohort"] / r["households in 2010 cohort"]:.1f})'})
     return pd.DataFrame(rows).fillna('')
@@ -178,7 +181,7 @@ def t13_accuracy_complete():
     i, t = read('internal_metrics.csv'), read('temporal_metrics.csv')
     metrics = ['AUROC', 'AUPRC', 'Accuracy', 'Precision', 'Recall', 'F1', 'Brier', 'calibration_slope', 'OE_ratio']
     acc, complete = [], []
-    for setting, d in (('Internal (2000 cohort)', i), ('Temporal (2010 cohort)', t)):
+    for setting, d in (('Internal (2000 sample)', i), ('Temporal (2010 sample)', t)):
         a = metric_table(d, ['Accuracy'])
         a.insert(0, 'Validation', setting)
         acc.append(a)
@@ -274,7 +277,7 @@ def t18_shap():
     agree = ordered(read('importance_rank_agreement_h6.csv'))
     method = agree['method'].fillna('exact') if 'method' in agree else pd.Series('exact', index=agree.index)
     a = pd.DataFrame({'Model': agree['model'].map(NAMES),
-                      'SHAP method': [('KernelSHAP (approximate; 500 participants)' if k != 'exact' else
+                      'SHAP method': [('KernelSHAP (approximate, 500 participants)' if k != 'exact' else
                                        {'LR': 'exact (linear)', 'GNB': 'exact (additive log-odds)'}.get(m, 'exact (tree SHAP)'))
                                       for m, k in zip(agree['model'], method)],
                       'SHAP scale': ['probability' if m == 'DT' else 'log-odds' for m in agree['model']],
@@ -304,8 +307,8 @@ def t18c_kernel_check():
 def t19_sensitivity():
     out = []
     metrics = ['AUROC', 'AUPRC', 'F1', 'Brier']
-    for setting, prim, sens in (('Internal (2000 cohort)', 'internal_metrics.csv', 'sensitivity_any_internal_metrics.csv'),
-                                ('Temporal (2010 cohort)', 'temporal_metrics.csv', 'sensitivity_any_temporal_metrics.csv')):
+    for setting, prim, sens in (('Internal (2000 sample)', 'internal_metrics.csv', 'sensitivity_any_internal_metrics.csv'),
+                                ('Temporal (2010 sample)', 'temporal_metrics.csv', 'sensitivity_any_temporal_metrics.csv')):
         s = read(sens)
         p = read(prim)
         p = p[p['model'].isin(s['model'].unique())]

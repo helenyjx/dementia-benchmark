@@ -145,10 +145,10 @@ def rbox(ax, x, y, w, h, fc, ec='none', r=2.0, lw=0.8):
 def fig2(stem=None):
     """Four model categories in a 2 x 2 layout at print size."""
     TEAL, ORANGE, GREEN, GREY = '#2aa5c0', '#ffc45c', '#78cba4', '#3a3a3a'
-    panels = [('Regression-Based', '#e0f8ce', ['Penalized logistic regression', 'L1 / L2 regularization', 'McCullagh (1989), Zou & Hastie (2005)']),
+    panels = [('Regression-Based', '#e0f8ce', ['Penalized logistic regression', 'L1 / L2 regularization', 'McCullagh & Nelder (1989), Friedman et al. (2010)']),
               ('Bayesian Probabilistic', '#fbd0d2', ['Gaussian naive Bayes', 'Kononenko (1991), Zhang (2004)', 'Murphy (2012)']),
               ('Tree-Based', '#fff3e2', ['Decision tree: Breiman et al. (2017)', 'LightGBM: Ke et al. (2017)', 'CatBoost: Prokhorenkova et al. (2018)']),
-              ('Deep Learning', '#c4effc', ['RealMLP: Holzmuller et al. (2024)', 'TabICL: Qu et al. (2025)', 'GAT: Velickovic et al. (2018)'])]
+              ('Deep Learning', '#c4effc', ['RealMLP: Holzmüller et al. (2024)', 'TabICL: Qu et al. (2025)', 'GAT: Veličković et al. (2018)'])]
     fig, axs = plt.subplots(2, 2, figsize=(WIDTH, 5.1))
     for k, (ax, (title, bg, lines)) in enumerate(zip(axs.ravel(), panels)):
         ax.set_xlim(0, 100); ax.set_ylim(0, 80); ax.set_aspect('equal'); ax.axis('off')

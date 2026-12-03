@@ -77,7 +77,7 @@
   },
   {
    "path": "tables/audited_sources/outcome_flow_counts.csv",
-   "bytes": 869,
+   "bytes": 549,
    "sha256": "1571816fbad5f4cc9a19bb8e036c47acc406a84eb5c4e3bbf323c1bfae21b97a"
   },
   {
@@ -147,8 +147,8 @@
   },
   {
    "path": "tables/audited_sources/supplementary/S10.csv",
-   "bytes": 537,
-   "sha256": "3ee5a62867ed38af81bde5cc568e9ccdde31ac701cb8355c1b5dbbb43e2504bf"
+   "bytes": 543,
+   "sha256": "a3645f67ca9f8b5445ebe5e91605457f302037db5d3624e0deae9f51a789cdd6"
   },
   {
    "path": "tables/audited_sources/supplementary/S11.csv",
@@ -157,7 +157,7 @@
   },
   {
    "path": "tables/audited_sources/supplementary/S12.csv",
-   "bytes": 869,
+   "bytes": 549,
    "sha256": "1571816fbad5f4cc9a19bb8e036c47acc406a84eb5c4e3bbf323c1bfae21b97a"
   },
   {
@@ -183,12 +183,12 @@
   {
    "path": "tables/audited_sources/supplementary/S24.csv",
    "bytes": 7826,
-   "sha256": "4118d531f2fa5b9e3a4e7d0bd0bb6c5843b738409888a9548c7df65b665208d7"
+   "sha256": "5dbf395a2ad9ab95c8fb5c03470db35dc9767556b3518147997bc5ee59a52d7e"
   },
   {
    "path": "tables/audited_sources/supplementary/S25.csv",
-   "bytes": 1424,
-   "sha256": "38a0ddd9f9419aa214fd0560df98f4e6028f84505d38c85189abf0d9cc67d2a1"
+   "bytes": 1458,
+   "sha256": "7427b0942e713eff06a44039efb6acdb9ada154981a72485c0b46f99d2430c02"
   },
   {
    "path": "tables/audited_sources/supplementary/S26.csv",
@@ -208,7 +208,7 @@
   {
    "path": "tables/audited_sources/supplementary/S3.csv",
    "bytes": 2598,
-   "sha256": "53f6a4c90229fe53ffc508528dbf4866a0d384c75429b7f49ccf561129793ba1"
+   "sha256": "121451f1b293bd85ff8d646a8ee82eb47c8408e7974f15869f5b0bcb0aa1eb48"
   },
   {
    "path": "tables/audited_sources/supplementary/S4.csv",
@@ -238,7 +238,7 @@
   {
    "path": "tables/audited_sources/supplementary/S8.csv",
    "bytes": 12755,
-   "sha256": "884252a894076ece3f8a0752374510d9bbabab16030a782a8cbcc3a5d27ebbd1"
+   "sha256": "b443c60c05644e2fc4f9b6968a331012dd979e014df01bd05bddcc903ea40196"
   },
   {
    "path": "tables/audited_sources/supplementary/S9.csv",
@@ -272,7 +272,7 @@
   },
   {
    "path": "tables/manuscript_format/S12.csv",
-   "bytes": 1129,
+   "bytes": 799,
    "sha256": "bc7f159862d781d249816eef974770c3bad76b7507a2f32dc4a62ebca22ff282"
   },
   {
@@ -292,7 +292,7 @@
   },
   {
    "path": "tables/outcome_flow/Supplementary_Table_S12_English_status.csv",
-   "bytes": 909,
+   "bytes": 583,
    "sha256": "723dc4c2f42a0e52c10fa341c21c168ba2a14854b52cb812f4902ae23d930d5c"
   },
   {
