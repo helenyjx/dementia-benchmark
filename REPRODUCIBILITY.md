@@ -10,8 +10,8 @@ No HRS file is included in this repository, and none may be added to it. The HRS
 
 1. Register for a free account on the HRS data portal (https://hrsdata.isr.umich.edu), accept the Conditions of Use and log in.
 2. In the data products section of the portal, open the 2022 Tracker file and download the Stata version, `trk2022tr_r.dta`.
-3. From the same portal, download the HRS 2022 core interview files that contain the "don't do" items.
-4. Download the RAND HRS Longitudinal File 2022 (V2) from RAND (https://www.rand.org/health/surveys/hrs/hrs-data.html).
+3. From the same portal, download the HRS core interview files that the notebooks and `dont_do.py` read: the modules with the "don't do" items for 2000 and 2010, and the files with the interviewer's assessment of difficulty completing the interview (`prfin`) for each wave.
+4. Download the RAND HRS Longitudinal File 1992–2020 (V2), `randhrs1992_2020v2.dta`, from RAND (https://www.rand.org/health/surveys/hrs/hrs-data.html).
 5. Place all raw files in `data/original data/`. This folder is ignored by Git.
 
 The layout of the HRS and RAND sites may change, so follow the current instructions on those sites. Questions about access go to the HRS (hrsquestions@umich.edu).
