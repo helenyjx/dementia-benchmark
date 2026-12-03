@@ -2,7 +2,7 @@
 
 This repository contains the analysis code for *Benchmarking Performance of Long-Term Prognostic Models for Dementia Risk Using the Health and Retirement Study*. It implements the revised benchmark, from raw HRS data through aggregate results, supplementary tables and manuscript figures.
 
-## Study Design
+## Research Design
 
 ### **Design**
 * Eight models (penalized logistic regression, Gaussian naïve Bayes, decision tree, LightGBM, CatBoost, RealMLP, graph attention network, TabICL) are compared for incident dementia over 6- and 8-year windows (2000–2006, 2000–2008, 2010–2016, 2010–2018). The 2000 sample is used for internal validation (10 repeated stratified 60/20/20 splits) and for fitting the temporal-validation models; the 2010 sample is used only for temporal evaluation.
