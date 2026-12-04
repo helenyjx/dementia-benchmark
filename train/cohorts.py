@@ -119,7 +119,7 @@ def build(tracker_path):
                   int((death & observed_case).sum()), int((death & ~observed_case).sum())]
         assert counts[0] == counts[1] + counts[6] + counts[7] + counts[8]
         assert counts[1] == counts[2] + counts[4] and counts[8] == counts[9] + counts[10]
-        # Supplementary Table S12 lists the mutually exclusive categories only.
+        # Supplementary Table S10 lists the mutually exclusive categories only.
         s1[window] = [counts[i] for i in (0, 1, 2, 4, 6, 7, 8)]
         complete = base[predictors].notna().all(axis=1)
         n_interviewed = int(interviewed.sum())
