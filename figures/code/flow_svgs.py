@@ -1,6 +1,6 @@
-"""Supplementary Fig. S5 (participant flow).
+"""Supplementary Fig. S1 (participant flow).
 
-The drawing is the editable SVG template ``S5_template.svg``. This script replaces every count in it with the audited
+The drawing is the editable SVG template ``S1_template.svg``. This script replaces every count in it with the audited
 values from ``participant_flow.csv`` and rasterizes it to PNG with a headless Chromium-based browser (``--chrome`` or
 the CHROME environment variable). The intermediate SVG is not kept.
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from common import *
 
-TEMPLATE = Path(__file__).parent / 'S5_template.svg'
+TEMPLATE = Path(__file__).parent / 'S1_template.svg'
 
 
 def n(x):
@@ -84,17 +84,17 @@ def rasterize_scaled(svg_text, png_path, width, height, scale, chrome, font_scal
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + found.group(0).replace(f' width="{width}" height="{height}" style="display:block"', '', 1)
 
 
-def main(which=('s5',), chrome=None, font_scale=1.0):
+def main(which=('s1',), chrome=None, font_scale=1.0):
     chrome = find_chrome(chrome)
-    png = (Path(OUT_S) / 'S5_sample_flow.png').resolve()
+    png = (Path(OUT_S) / 'S1_sample_flow.png').resolve()
     svg, (w, h, sc) = s1()
     if not chrome:
-        print('s5: no Chromium/Chrome found for the PNG (set --chrome or CHROME)')
+        print('s1: no Chromium/Chrome found for the PNG (set --chrome or CHROME)')
     elif font_scale != 1:
         rasterize_scaled(svg, png, w, h, sc, chrome, font_scale)
     else:
         with tempfile.TemporaryDirectory() as tmp:
-            svg_path = Path(tmp) / 'S5.svg'
+            svg_path = Path(tmp) / 'S1.svg'
             svg_path.write_text(svg, encoding='utf-8')
             rasterize(svg_path.resolve(), png, w, h, sc, chrome)
 

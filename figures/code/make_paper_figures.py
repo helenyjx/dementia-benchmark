@@ -6,7 +6,7 @@
 ``predictions/final/h{6,8}/<model>/metrics.csv`` and ``imputation_comparison/final/h6/<model>/*.csv``.
 Figures whose inputs are missing are skipped with a message. Fig. 1-5 are drawn at print size (6.5 in wide, text 7-12 pt)
 by ``fig1_layouts.py`` (vertical and horizontal Fig. 1) and ``main_figures.py``.
-Supplementary Fig. S5 is drawn from ``S5_template.svg`` and rasterized with a headless Chrome/Chromium (``--chrome``).
+Supplementary Fig. S1 is drawn from ``S1_template.svg`` and rasterized with a headless Chrome/Chromium (``--chrome``).
 All figures are written as PNG.
 """
 import argparse
@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STAGES = ['fig1', 'fig2', 'fig3', 'fig4', 'fig5', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']
 # Text of the supplementary figures is enlarged by these factors (layout, line widths and data are unchanged).
-SUPP_FONT_SCALE = {'s1': 1.3, 's2': 1.3, 's3': 1.1, 's4': 1.3, 's5': 1.12, 's6': 1.3, 's7': 1.3, 's8': 1.25, 's9': 1.2}
+SUPP_FONT_SCALE = {'s1': 1.12, 's2': 1.3, 's3': 1.3, 's4': 1.3, 's5': 1.3, 's6': 1.1, 's7': 1.25, 's8': 1.2, 's9': 1.3}
 
 
 def main():
@@ -25,7 +25,7 @@ def main():
     ap.add_argument('--result', type=Path, required=True)
     ap.add_argument('--output', type=Path, default=Path('outputs/paper_figures'))
     ap.add_argument('--only', default=','.join(STAGES), help='comma-separated subset of: ' + ','.join(STAGES))
-    ap.add_argument('--chrome', help='Chrome/Chromium executable used to rasterize Supplementary Fig. S5')
+    ap.add_argument('--chrome', help='Chrome/Chromium executable used to rasterize Supplementary Fig. S1')
     args = ap.parse_args()
     os.environ['HRS_RESULT'] = str(args.result.resolve())
     os.environ['HRS_FIGURE_OUT'] = str(args.output.resolve())
@@ -39,10 +39,10 @@ def main():
         'fig3': main_figures.fig3,
         'fig4': main_figures.fig4,
         'fig5': main_figures.fig5,
-        's5': lambda: flow_svgs.main(('s5',), args.chrome, font_scale=SUPP_FONT_SCALE['s5']),
-        's1': lambda: fig_box_bar.box_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S1_internal_boxplots', prefix=False,
+        's1': lambda: flow_svgs.main(('s1',), args.chrome, font_scale=SUPP_FONT_SCALE['s1']),
+        's2': lambda: fig_box_bar.box_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S2_internal_boxplots', prefix=False,
                                           lims={'Precision': (0.0, 0.80, 8, 2, 0.5), 'Recall': (0.0, 0.96, 8, 2, 0.5), 'F1': (0.0, 0.48, 8, 2, 0.5)}),  # eight intervals in every panel, small space below zero
-        's2': lambda: fig_box_bar.bar_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S2_temporal_grouped_bars', prefix=False,
+        's5': lambda: fig_box_bar.bar_fig(['Precision', 'Recall', 'F1'], ['Precision', 'Recall', 'F1 Score'], common.OUT_S + 'S5_temporal_grouped_bars', prefix=False,
                                           lims={'Precision': (0.12, 0.36, 6, 2), 'Recall': (0.30, 0.60, 6, 2), 'F1': (0.20, 0.44, 6, 2)}),  # six intervals, two decimals in every panel
     }
     for s in ('s3', 's4', 's6', 's7', 's8', 's9'):

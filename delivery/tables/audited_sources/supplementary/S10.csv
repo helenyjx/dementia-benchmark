@@ -1,9 +1,8 @@
-Model,SHAP method,SHAP scale,Spearman rank correlation (60 predictors),Shared top-10 predictors
-TabICL,"KernelSHAP (approximate, 500 participants)",log-odds,0.64,8
-CatBoost,exact (tree SHAP),log-odds,0.66,10
-LightGBM,exact (tree SHAP),log-odds,0.70,8
-Penalized LR,exact (linear),log-odds,0.77,7
-RealMLP,"KernelSHAP (approximate, 500 participants)",log-odds,0.67,7
-GAT,"KernelSHAP (approximate, 500 participants)",log-odds,0.47,6
-Decision tree,exact (tree SHAP),probability,0.63,9
-Gaussian NB,exact (additive log-odds),log-odds,0.19,8
+Category,Classification,Row type,2000-2006,2000-2008,2010-2016,2010-2018
+Eligible at baseline,,total,17336,17336,19243,19243
+Analytic cohort,,total,13246,12236,14123,11603
+Incident dementia,Y = 1,,1181,1309,1163,1039
+Confirmed non-dementia at the final wave,Y = 0,,12065,10927,12960,10564
+Loss to follow-up (alive or vital status unknown; no final-wave assessment),Excluded,,1212,1223,2291,3818
+Outcome not available (dementia status undetermined after final interview),Excluded,,1,1,3,2
+Died by the final wave,Excluded,,2877,3876,2826,3820

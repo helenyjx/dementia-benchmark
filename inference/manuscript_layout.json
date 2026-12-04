@@ -1,5 +1,5 @@
 {
- "S12": [
+ "S10": [
   [
    "Eligible sample size at baseline",
    "baseline"
@@ -29,7 +29,7 @@
    "Excluded"
   ]
  ],
- "S20_variables": [
+ "S8_variables": [
   "ageym",
   "height",
   "weight",
@@ -47,7 +47,7 @@
   "grossa",
   "finea"
  ],
- "S21": [
+ "S9": [
   [
    "edstg",
    "0–7 years (reference)",
@@ -909,7 +909,7 @@
    "(missing)"
   ]
  ],
- "S23_models": [
+ "S16_models": [
   "Penalized LR",
   "Gaussian NB",
   "Decision tree",
@@ -919,7 +919,7 @@
   "RealMLP",
   "TabICL"
  ],
- "S23_strategies": [
+ "S16_strategies": [
   "Mean imputation",
   "No imputation",
   "MICE"

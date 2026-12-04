@@ -21,9 +21,9 @@ def nice_axis(vmin,vmax,n,steps=(0.5,1,2,2.5,3,4,5,6,8,10,15,20),floor_zero=Fals
     return lo,hi,ticks,dec
 def sqleg(fig,items,y,x0,fs=10):
     pass
-# ---------- S6 imputation comparison
-S6_AXES={'AUPRC':(0.15,0.45),'AUROC':(0.66,0.90),'Accuracy':(0.60,0.96)}
-def s6():
+# ---------- S3 imputation comparison
+S3_AXES={'AUPRC':(0.15,0.45),'AUROC':(0.66,0.90),'Accuracy':(0.60,0.96)}
+def s3():
     S={'mean':('#35a2ef','#9ad0f7','Mean imputation'),'complete_case':('#ee655a','#f6b2ac','No imputation (complete-case)'),'miceforest':('#2fc268','#97e0b3','MICE')}
     D={k:strat(6,k) for k in S}
     fig,axs=plt.subplots(1,3,figsize=(1061.09/72,355.43/72),dpi=300)
@@ -32,13 +32,13 @@ def s6():
             pos=np.arange(8)+(j-1)*0.25
             boxes(ax,[D[k][D[k].model==m][met].values for m in MODELS],pos,[fc]*8,[ec]*8,width=0.21,lw=0.8)
         style_cat(ax,MODELS); ax.set_xlim(-0.6,7.6); ax.set_title(met,fontsize=13.2,pad=8)
-        lo,hi=S6_AXES[met]; ax.set_ylim(lo,hi); ax.set_yticks(np.round(np.linspace(lo,hi,7),3))  # six intervals in every panel
+        lo,hi=S3_AXES[met]; ax.set_ylim(lo,hi); ax.set_yticks(np.round(np.linspace(lo,hi,7),3))  # six intervals in every panel
         ax.annotate('abc'[['AUPRC','AUROC','Accuracy'].index(met)],xy=(0,1),xycoords='axes fraction',xytext=(-50,0),textcoords='offset points',fontsize=15,fontweight='bold',ha='center',va='center',annotation_clip=False)
     fig.subplots_adjust(left=0.062,right=0.995,top=0.92,bottom=0.30,wspace=0.26)
     fig.legend(handles=[Rectangle((0,0),1,1,fc=v[0],ec=v[0]) for v in S.values()],labels=[v[2] for v in S.values()],loc='lower center',ncol=3,frameon=False,fontsize=10,handlelength=3,bbox_to_anchor=(0.5,0.0))
-    save(fig,'S6_imputation_comparison_all_8_models')
-# ---------- S7 complete-case
-def s7():
+    save(fig,'S3_imputation_comparison_all_8_models')
+# ---------- S4 complete-case
+def s4():
     im=pd.read_csv(A+'internal_metrics.csv'); tm=pd.read_csv(A+'temporal_metrics.csv')
     order=PANEL
     fig,axs=plt.subplots(2,4,figsize=(1001.76/72,530.75/72),dpi=300)
@@ -74,9 +74,9 @@ def s7():
         ov.add_patch(Rectangle((x+0.0095,0.9245),0.0075,0.015,color=LCOL[m],lw=0))
         t=ov.text(x+0.0215,0.932,pn(m),fontsize=LG,va='center',ha='left')
         x+=0.0215+tw(t)+0.010
-    save(fig,'S7_complete_case_sensitivity_CI')
-# ---------- S8 decision curves
-def s8():
+    save(fig,'S4_complete_case_sensitivity_CI')
+# ---------- S7 decision curves
+def s7():
     d=pd.read_csv(A+'decision_curves.csv'); d=d[d.population=='all']
     fig,axs=plt.subplots(2,4,figsize=(864/72,449.04/72),dpi=300,sharex=True,sharey=True)
     top=np.ceil((d.net_benefit.max()+0.004)/0.01)*0.01
@@ -102,9 +102,9 @@ def s8():
         ov.text(xx+8*0.0105+0.005,y,lab,fontsize=10,va='center')
     for xx,col,ls,lab in [(0.58,'#4d4d4d','--','6-year treat all'),(0.72,'#a6a6a6','--','8-year treat all'),(0.865,'#0b0b0b','-','Treat none')]:
         ov.plot([xx-0.02,xx+0.005],[y,y],color=col,ls=ls,lw=1.1); ov.text(xx+0.01,y,lab,fontsize=10,va='center')
-    save(fig,'S8_decision_curves_6_and_8y')
-# ---------- S3 calibration
-def s3():
+    save(fig,'S7_decision_curves_6_and_8y')
+# ---------- S6 calibration
+def s6():
     c=pd.read_csv(A+'calibration_curves.csv'); c=c[(c.setting=='temporal')&(c.population=='all')]
     t=pd.read_csv(A+'temporal_metrics.csv'); t=t[t.population=='all']
     fig,axs=plt.subplots(2,4,figsize=(850.41/72,475.86/72),dpi=300,sharex=True,sharey=True)
@@ -129,11 +129,11 @@ def s3():
     for cd,lab,xx in [(COL,'6-year horizon',0.35),(LCOL,'8-year horizon',0.53)]:
         for i,m in enumerate(MODELS): ov.add_patch(Rectangle((xx+i*0.0075,0.97),0.0055,0.016,color=cd[m],lw=0))
         ov.text(xx+8*0.0075+0.004,0.978,lab,fontsize=9,va='center')
-    save(fig,'S3_calibration')
+    save(fig,'S6_calibration')
 LAB={'ageym':'Age','edstg':'Education','raceeth':'Race/ethnicity','gender':'Sex','mapa':'Difficulty using a map','shlt':'Self-rated health','slfmem':'Self-rated memory','doctim':'Doctor visits (2 years)','nrstim':'Nursing-home stays (2 years)','nrsnit':'Nursing-home nights (2 years)','livpar':'Living parents','livsib':'Living siblings','weight':'Weight','height':'Height','drink':'Ever drinks alcohol','proxy':'Proxy interview','adl5a':'ADL difficulties (0-5)','lbrf':'Labor force status','mstat':'Marital status','stroke':'Stroke','effort':'CES-D: everything\nan effort','depres':'CES-D: felt depressed','flone':'CES-D: felt lonely','grossa':'Gross-motor difficulties (0-5)','momage':"Mother's age",'dadage':"Father's age",'cendiv':'Census division'}
 def lab(v): return LAB.get(v,v)
-# ---------- S9 permutation importance
-def s9():
+# ---------- S8 permutation importance
+def s8():
     p=pd.read_csv(A+'importance_permutation_h6.csv')
     fig,axs=plt.subplots(2,4,figsize=(1131.84/72,649.33/72),dpi=300)
     for i,m in enumerate(PANEL):
@@ -146,9 +146,9 @@ def s9():
         ax.set_xlim(lo,hi); ax.set_xticks(tk); ax.set_xticklabels([f'{v:.{dec}f}' for v in tk])
         ax.set_title(f'{pn(m)}\nAge (rank 1): {a.importance_AUPRC_drop*100:.1f} ({a.ci_low*100:.1f}–{a.ci_high*100:.1f})',fontsize=11,pad=6)
     fig.subplots_adjust(left=0.12,right=0.955,top=0.9,bottom=0.075,wspace=1.62,hspace=0.45)
-    save(fig,'S9_permutation_importance_CI')
-# ---------- S4 shap vs perm
-def s4():
+    save(fig,'S8_permutation_importance_CI')
+# ---------- S9 shap vs perm
+def s9():
     p=pd.read_csv(A+'importance_permutation_h6.csv'); s=pd.read_csv(A+'importance_shap_h6.csv'); ra=pd.read_csv(A+'importance_rank_agreement_h6.csv').set_index('model')
     order=['TabICL','CatBoost','LightGBM','LR','RealMLP','GAT','DT','GNB']
     fig,axs=plt.subplots(3,3,figsize=(849.46/72,1006.15/72),dpi=300)
@@ -175,7 +175,7 @@ def s4():
     lg.get_frame().set_linewidth(0.6)
     fig.subplots_adjust(left=0.075,right=0.985,top=0.935,bottom=0.04,wspace=0.28,hspace=0.27)
     fig.text(0.012,0.5,'SHAP rank',rotation=90,fontsize=8,va='center',color='#333333')
-    save(fig,'S4_shap_vs_permutation')
+    save(fig,'S9_shap_vs_permutation')
 if __name__=='__main__':
     import sys
-    for f in (sys.argv[1:] or ['s2','s3','s4','s7','s8','s9']): globals()[f]()
+    for f in (sys.argv[1:] or ['s6','s9','s4','s7','s8']): globals()[f]()

@@ -58,5 +58,5 @@ def bar_fig(metrics,titles,fname,prefix=True,lims=None):
 if __name__=='__main__':
     box_fig(['AUPRC','AUROC','Accuracy'],['AUPRC','AUROC','Accuracy'],OUT_F+'Fig3_internal_boxplots')
     bar_fig(['AUPRC','AUROC','Accuracy'],['AUPRC','AUROC','Accuracy'],OUT_F+'Fig4_temporal_grouped_bars')
-    box_fig(['Precision','Recall','F1'],['Precision','Recall','F1 Score'],OUT_S+'S5_internal_boxplots',prefix=False)
-    bar_fig(['Precision','Recall','F1'],['Precision','Recall','F1 Score'],OUT_S+'S6_temporal_grouped_bars',prefix=False)
+    box_fig(['Precision','Recall','F1'],['Precision','Recall','F1 Score'],OUT_S+'S2_internal_boxplots',prefix=False)
+    bar_fig(['Precision','Recall','F1'],['Precision','Recall','F1 Score'],OUT_S+'S5_temporal_grouped_bars',prefix=False)
